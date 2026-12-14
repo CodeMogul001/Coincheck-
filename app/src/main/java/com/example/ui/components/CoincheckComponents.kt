@@ -25,6 +25,8 @@ import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Toll
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.Button
@@ -158,6 +160,10 @@ fun AddressSearchBar(
                 onValueChange = onAddressChange,
                 modifier = modifier.testTag("address_input"),
                 singleLine = true,
+                enabled = !isLoading,
+                leadingIcon = {
+                    Icon(Icons.Outlined.Toll, contentDescription = null, tint = GeckoSuccess)
+                },
                 placeholder = {
                     Text(
                         text = stringResource(R.string.address_placeholder),
@@ -210,7 +216,7 @@ fun AddressSearchBar(
         val checkButton: @Composable (Modifier) -> Unit = { modifier ->
             Button(
                 onClick = onCheckClick,
-                enabled = !isLoading,
+                enabled = !isLoading && address.isNotBlank(),
                 modifier = modifier
                     .height(54.dp)
                     .testTag("check_button"),
@@ -239,6 +245,7 @@ fun AddressSearchBar(
             }
         }
 
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (isWide) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -257,6 +264,12 @@ fun AddressSearchBar(
                 checkButton(Modifier.fillMaxWidth())
             }
         }
+        Text(
+            text = stringResource(R.string.address_helper),
+            style = MaterialTheme.typography.bodySmall,
+            color = InkSecondary
+        )
+        }
     }
 }
 
@@ -266,41 +279,34 @@ fun ActionButtonsRow(
     onCopyReport: () -> Unit,
     onDownloadCard: () -> Unit
 ) {
-    Row(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         OutlinedButton(
             onClick = onCopyReport,
             modifier = Modifier
-                .weight(1f)
-                .height(48.dp)
+                .fillMaxWidth()
+                .height(52.dp)
                 .testTag("copy_report_button"),
             shape = RoundedCornerShape(12.dp),
-            border = BorderStroke(1.dp, BorderStrong),
+            border = BorderStroke(1.dp, GeckoGreen),
             colors = ButtonDefaults.outlinedButtonColors(
                 containerColor = White,
                 contentColor = InkPrimary
             )
         ) {
-            Icon(
-                imageVector = Icons.Outlined.ContentCopy,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp)
-            )
+            Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = stringResource(R.string.copy_report_button),
-                style = MaterialTheme.typography.labelLarge
-            )
+            Text(stringResource(R.string.copy_report_button), style = MaterialTheme.typography.labelLarge)
         }
 
         Button(
             onClick = onDownloadCard,
             enabled = !isSavingCard,
             modifier = Modifier
-                .weight(1f)
-                .height(48.dp)
+                .fillMaxWidth()
+                .height(52.dp)
                 .testTag("download_card_button"),
             shape = RoundedCornerShape(12.dp),
             colors = ButtonDefaults.buttonColors(
@@ -311,66 +317,48 @@ fun ActionButtonsRow(
             )
         ) {
             if (isSavingCard) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(18.dp),
-                    color = White,
-                    strokeWidth = 2.dp
-                )
+                CircularProgressIndicator(Modifier.size(18.dp), color = White, strokeWidth = 2.dp)
             } else {
-                Icon(
-                    imageVector = Icons.Outlined.Download,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
-                )
+                Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(18.dp))
             }
             Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = stringResource(R.string.download_card_button),
-                style = MaterialTheme.typography.labelLarge
-            )
+            Text(stringResource(R.string.download_card_button), style = MaterialTheme.typography.labelLarge)
         }
     }
 }
 
 @Composable
-fun EmptyStateCard() {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceSubtle),
-        border = BorderStroke(1.dp, BorderLight)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(52.dp)
-                    .clip(CircleShape)
-                    .background(SafeContainer),
-                contentAlignment = Alignment.Center
+fun HowItWorks() {
+    val steps = listOf(
+        Triple(Icons.Outlined.ContentPaste, R.string.step1_title, R.string.step1_desc),
+        Triple(Icons.Outlined.Search, R.string.step2_title, R.string.step2_desc),
+        Triple(Icons.Rounded.Shield, R.string.step3_title, R.string.step3_desc)
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = stringResource(R.string.how_it_works_title),
+            style = MaterialTheme.typography.titleMedium,
+            color = InkPrimary
+        )
+        steps.forEach { (icon, title, description) ->
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                color = White,
+                border = BorderStroke(1.dp, BorderLight)
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.Shield,
-                    contentDescription = null,
-                    tint = GeckoSuccess,
-                    modifier = Modifier.size(28.dp)
-                )
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Icon(icon, contentDescription = null, tint = GeckoSuccess, modifier = Modifier.size(24.dp))
+                    Column {
+                        Text(stringResource(title), style = MaterialTheme.typography.titleSmall, color = InkPrimary)
+                        Text(stringResource(description), style = MaterialTheme.typography.bodySmall, color = InkSecondary)
+                    }
+                }
             }
-            Text(
-                text = stringResource(R.string.empty_state_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = InkPrimary
-            )
-            Text(
-                text = stringResource(R.string.empty_state_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = InkSecondary
-            )
         }
     }
 }
@@ -397,12 +385,12 @@ fun LoadingCard() {
             )
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = "Analyzing Solana token…",
+                    text = stringResource(R.string.loading_title),
                     style = MaterialTheme.typography.titleSmall,
                     color = InkPrimary
                 )
                 Text(
-                    text = "Fetching CoinGecko Onchain metadata & top pools",
+                    text = stringResource(R.string.loading_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = InkSecondary
                 )
@@ -414,7 +402,8 @@ fun LoadingCard() {
 @Composable
 fun ErrorCard(
     message: String,
-    isMissingApiKey: Boolean
+    isMissingApiKey: Boolean,
+    onRetry: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -439,7 +428,7 @@ fun ErrorCard(
             )
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = if (isMissingApiKey) "API Key Required" else "Check Failed",
+                    text = stringResource(R.string.error_title),
                     style = MaterialTheme.typography.titleSmall,
                     color = AvoidContent
                 )
@@ -448,6 +437,16 @@ fun ErrorCard(
                     style = MaterialTheme.typography.bodyMedium,
                     color = InkPrimary
                 )
+                if (!isMissingApiKey) {
+                    Text(
+                        text = stringResource(R.string.error_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = InkSecondary
+                    )
+                }
+                OutlinedButton(onClick = onRetry, modifier = Modifier.testTag("try_again_button")) {
+                    Text(stringResource(R.string.try_again_button), color = InkPrimary)
+                }
             }
         }
     }

@@ -51,7 +51,7 @@ Coincheck starts at **100 points** and applies transparent deductions:
 - **Pool younger than 2 days:** `-15` (or `< 7 days`: `-5`)
 - **24h sells significantly higher than buys:** `-10`
 
-**Verdict mapping:** `< 40` = **Avoid**, `< 70` = **Caution**, `70–100` = **Safe**.
+**Verdict mapping:** `< 40` = **Avoid**, `< 70` = **Caution**, `70–100` = **Safe**. If honeypot, mint authority, freeze authority or liquidity data is missing, the best possible verdict is **Caution**.
 
 > *Disclaimer: The safety score and verdict labels are Coincheck's own rule-based logic and are not CoinGecko API fields. Always DYOR.*
 

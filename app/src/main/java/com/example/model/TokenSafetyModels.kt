@@ -13,8 +13,14 @@ enum class ReasonSeverity {
     DANGER
 }
 
+enum class Indicator {
+    HONEYPOT, MINT, FREEZE, LIQUIDITY, HOLDERS, DEVELOPER, GT_SCORE, POOL_AGE, PRESSURE
+}
+
 data class SafetyReason(
+    val indicator: Indicator,
     val label: String,
+    val value: String,
     val detail: String,
     val severity: ReasonSeverity,
     val pointsDelta: Int = 0
@@ -43,6 +49,7 @@ data class SafetyReport(
     val metrics: TokenMetrics,
     val score: Int,
     val verdict: SafetyVerdict,
+    val verdictExplanation: String,
     val reasons: List<SafetyReason>,
     val summaryText: String
 )

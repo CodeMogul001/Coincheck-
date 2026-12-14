@@ -133,4 +133,30 @@ class SafetyAnalyzerTest {
         assertNull(CoinGeckoRepository.parseHoneypotValue(""))
         assertNull(CoinGeckoRepository.parseHoneypotValue(null))
     }
+
+    @Test
+    fun `token with no data is never rated Safe`() {
+        val metrics = TokenMetrics(
+            address = "So11111111111111111111111111111111111111112",
+            name = "Unknown Token",
+            symbol = "TOKEN",
+            imageUrl = null,
+            priceUsd = null,
+            mintAuthorityActive = null,
+            freezeAuthorityActive = null,
+            gtScore = null,
+            top10HoldersPct = null,
+            holderCount = null,
+            liquidityUsd = null,
+            isHoneypot = null,
+            devHoldingPct = null,
+            poolAgeDays = null,
+            buys24h = null,
+            sells24h = null
+        )
+
+        val report = SafetyAnalyzer.analyze(metrics)
+        assertEquals(SafetyVerdict.CAUTION, report.verdict)
+        assertEquals(9, report.reasons.count { it.value == "Unknown" })
+    }
 }

@@ -6,6 +6,7 @@ import com.example.data.CoinGeckoRepository
 import com.example.data.MissingApiKeyException
 import com.example.domain.SafetyAnalyzer
 import com.example.model.SafetyReport
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,15 +32,19 @@ class CoincheckViewModel(
     private val _state = MutableStateFlow(CoincheckScreenState())
     val state: StateFlow<CoincheckScreenState> = _state.asStateFlow()
 
+    private var checkJob: Job? = null
+
     fun onAddressChange(newAddress: String) {
         _state.update { it.copy(addressInput = newAddress) }
     }
 
     fun clearAddress() {
+        checkJob?.cancel()
         _state.update { it.copy(addressInput = "", uiState = CoincheckUiState.Idle) }
     }
 
     fun checkToken(overrideAddress: String? = null) {
+        if (_state.value.uiState is CoincheckUiState.Loading) return
         val targetAddress = (overrideAddress ?: _state.value.addressInput).trim()
         if (overrideAddress != null) {
             _state.update { it.copy(addressInput = targetAddress) }
@@ -55,8 +60,8 @@ class CoincheckViewModel(
             return
         }
 
-        viewModelScope.launch {
-            _state.update { it.copy(uiState = CoincheckUiState.Loading) }
+        _state.update { it.copy(uiState = CoincheckUiState.Loading) }
+        checkJob = viewModelScope.launch {
             val result = repository.fetchTokenMetrics(targetAddress)
             result.fold(
                 onSuccess = { metrics ->

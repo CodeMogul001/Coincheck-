@@ -16,10 +16,19 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.rounded.Cancel
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.outlined.AcUnit
+import androidx.compose.material.icons.outlined.AddCircleOutline
+import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.SwapVert
+import androidx.compose.material.icons.outlined.WaterDrop
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.ContentScale
@@ -57,6 +65,11 @@ import com.example.ui.theme.GeckoGreen
 import com.example.ui.theme.GeckoSuccess
 import com.example.ui.theme.GeckoWarning
 import com.example.ui.theme.InkMuted
+import com.example.ui.theme.AvoidContainer
+import com.example.ui.theme.AvoidContent
+import com.example.ui.theme.CautionAccent
+import com.example.ui.theme.CautionContainer
+import com.example.model.Indicator
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.SafeContainer
@@ -68,7 +81,8 @@ import com.example.ui.theme.White
 @Composable
 fun ShareableReportCard(
     report: SafetyReport,
-    graphicsLayer: GraphicsLayer
+    graphicsLayer: GraphicsLayer,
+    onCopyAddress: () -> Unit
 ) {
     val (badgeBg, badgeText) = when (report.verdict) {
         SafetyVerdict.SAFE -> GeckoSuccess to White
@@ -141,88 +155,86 @@ fun ShareableReportCard(
                                     style = MaterialTheme.typography.bodySmall,
                                     color = InkMuted
                                 )
+                                IconButton(
+                                    onClick = onCopyAddress,
+                                    modifier = Modifier.testTag("copy_address_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.ContentCopy,
+                                        contentDescription = stringResource(R.string.copy_address_cd),
+                                        tint = InkSecondary,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
                             }
                         }
                     }
 
-                    Spacer(modifier = Modifier.width(8.dp))
-
-                    Surface(
-                        modifier = Modifier.testTag("verdict_badge"),
-                        shape = RoundedCornerShape(999.dp),
-                        color = badgeBg
-                    ) {
-                        Text(
-                            text = report.verdict.displayLabel,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = badgeText,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                        )
-                    }
                 }
 
+                val badgeContainer = when (report.verdict) {
+                    SafetyVerdict.SAFE -> SafeContainer
+                    SafetyVerdict.CAUTION -> CautionContainer
+                    SafetyVerdict.AVOID -> AvoidContainer
+                }
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = SurfaceSubtle,
-                    border = BorderStroke(1.dp, BorderLight)
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = badgeContainer
                 ) {
                     Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        modifier = Modifier.padding(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.Bottom
-                        ) {
-                            Text(
-                                text = "Safety Score",
-                                style = MaterialTheme.typography.titleSmall,
-                                color = InkSecondary
+                        Box(contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator(
+                                progress = { report.score / 100f },
+                                modifier = Modifier.size(136.dp),
+                                color = badgeBg,
+                                trackColor = White,
+                                strokeWidth = 12.dp
                             )
-                            Row(
-                                verticalAlignment = Alignment.Bottom,
-                                horizontalArrangement = Arrangement.spacedBy(3.dp)
-                            ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(
                                     text = "${report.score}",
                                     style = MaterialTheme.typography.displaySmall,
                                     color = InkPrimary,
                                     modifier = Modifier.testTag("safety_score_text")
                                 )
-                                Text(
-                                    text = "/ 100",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = InkMuted,
-                                    modifier = Modifier.padding(bottom = 4.dp)
-                                )
+                                Text("/ 100", style = MaterialTheme.typography.labelMedium, color = InkSecondary)
                             }
                         }
-
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(10.dp)
-                                .clip(RoundedCornerShape(999.dp))
-                                .background(SurfaceMuted)
+                        Text(
+                            text = stringResource(R.string.safety_score_label),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = InkSecondary
+                        )
+                        Surface(
+                            modifier = Modifier.testTag("verdict_badge"),
+                            shape = RoundedCornerShape(999.dp),
+                            color = badgeBg
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth(fraction = (report.score / 100f).coerceIn(0f, 1f))
-                                    .height(10.dp)
-                                    .clip(RoundedCornerShape(999.dp))
-                                    .background(badgeBg)
+                            Text(
+                                text = report.verdict.displayLabel.uppercase(),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = badgeText,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                             )
                         }
+                        Text(
+                            text = report.verdictExplanation,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = InkPrimary,
+                            textAlign = TextAlign.Center
+                        )
                     }
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        text = "Safety Breakdown",
+                        text = stringResource(R.string.whats_behind_score),
                         style = MaterialTheme.typography.titleSmall,
                         color = InkPrimary
                     )
@@ -332,40 +344,37 @@ private fun TokenLogo(
 
 @Composable
 private fun ReasonRow(reason: SafetyReason) {
-    val (icon, tint) = when (reason.severity) {
-        ReasonSeverity.POSITIVE -> Icons.Rounded.CheckCircle to GeckoSuccess
-        ReasonSeverity.WARNING -> Icons.Rounded.Warning to Color(0xFFD49B00)
-        ReasonSeverity.DANGER -> Icons.Rounded.Cancel to GeckoDanger
-        ReasonSeverity.NEUTRAL -> Icons.Outlined.Info to InkMuted
+    val icon = when (reason.indicator) {
+        Indicator.HONEYPOT -> Icons.Outlined.BugReport
+        Indicator.MINT -> Icons.Outlined.AddCircleOutline
+        Indicator.FREEZE -> Icons.Outlined.AcUnit
+        Indicator.LIQUIDITY -> Icons.Outlined.WaterDrop
+        Indicator.HOLDERS -> Icons.Outlined.Groups
+        Indicator.DEVELOPER -> Icons.Outlined.Code
+        Indicator.GT_SCORE -> Icons.Outlined.Speed
+        Indicator.POOL_AGE -> Icons.Outlined.Schedule
+        Indicator.PRESSURE -> Icons.Outlined.SwapVert
+    }
+    val tint = when (reason.severity) {
+        ReasonSeverity.POSITIVE -> GeckoSuccess
+        ReasonSeverity.WARNING -> CautionAccent
+        ReasonSeverity.DANGER -> AvoidContent
+        ReasonSeverity.NEUTRAL -> InkSecondary
     }
 
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = tint,
-            modifier = Modifier
-                .padding(top = 2.dp)
-                .size(20.dp)
-        )
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            Text(
-                text = reason.label,
-                style = MaterialTheme.typography.titleSmall,
-                color = InkPrimary
-            )
-            Text(
-                text = reason.detail,
-                style = MaterialTheme.typography.bodySmall,
-                color = InkSecondary
-            )
+            Text(reason.label, style = MaterialTheme.typography.titleSmall, color = InkPrimary)
+            Text(reason.value, style = MaterialTheme.typography.titleSmall, color = tint)
+            Text(reason.detail, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
         }
     }
 }

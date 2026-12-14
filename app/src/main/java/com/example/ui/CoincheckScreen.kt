@@ -1,6 +1,15 @@
 package com.example.ui
 
 import android.content.ClipData
+import androidx.compose.ui.platform.testTag
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Bitmap
@@ -47,7 +56,7 @@ import com.example.ui.components.ActionButtonsRow
 import com.example.ui.components.AddressSearchBar
 import com.example.ui.components.CoincheckTopHeader
 import com.example.ui.components.DisclaimerBanner
-import com.example.ui.components.EmptyStateCard
+import com.example.ui.components.HowItWorks
 import com.example.ui.components.ErrorCard
 import com.example.ui.components.LoadingCard
 import com.example.ui.components.ShareableReportCard
@@ -107,10 +116,12 @@ fun CoincheckScreen(
         ) {
             CoincheckTopHeader()
 
+            val scrollState = rememberScrollState()
+            LaunchedEffect(screenState.uiState) { scrollState.scrollTo(0) }
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(scrollState),
                 contentAlignment = Alignment.TopCenter
             ) {
                 Column(
@@ -120,40 +131,52 @@ fun CoincheckScreen(
                         .padding(horizontal = 20.dp, vertical = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(20.dp)
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(
-                            text = stringResource(R.string.hero_title),
-                            style = MaterialTheme.typography.headlineMedium,
-                            color = InkPrimary
-                        )
-                        Text(
-                            text = stringResource(R.string.hero_subtitle),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = InkSecondary
+                    val showResults = screenState.uiState is CoincheckUiState.Success
+                    if (showResults) {
+                        TextButton(
+                            onClick = viewModel::clearAddress,
+                            modifier = Modifier.testTag("back_to_search_button")
+                        ) {
+                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = null, tint = InkPrimary)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(stringResource(R.string.back_to_search), color = InkPrimary)
+                        }
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                text = stringResource(R.string.hero_title),
+                                style = MaterialTheme.typography.headlineMedium,
+                                color = InkPrimary
+                            )
+                            Text(
+                                text = stringResource(R.string.hero_subtitle),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = InkSecondary
+                            )
+                        }
+
+                        AddressSearchBar(
+                            address = screenState.addressInput,
+                            isLoading = screenState.uiState is CoincheckUiState.Loading,
+                            onAddressChange = viewModel::onAddressChange,
+                            onPasteClick = {
+                                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                val pastedText = clipboard?.primaryClip?.getItemAt(0)?.text?.toString()?.trim()
+                                if (!pastedText.isNullOrEmpty()) {
+                                    viewModel.onAddressChange(pastedText)
+                                } else {
+                                    coroutineScope.launch {
+                                        snackbarHostState.showSnackbar("Clipboard is empty")
+                                    }
+                                }
+                            },
+                            onClearClick = viewModel::clearAddress,
+                            onCheckClick = {
+                                focusManager.clearFocus()
+                                viewModel.checkToken()
+                            }
                         )
                     }
-
-                    AddressSearchBar(
-                        address = screenState.addressInput,
-                        isLoading = screenState.uiState is CoincheckUiState.Loading,
-                        onAddressChange = viewModel::onAddressChange,
-                        onPasteClick = {
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                            val pastedText = clipboard?.primaryClip?.getItemAt(0)?.text?.toString()?.trim()
-                            if (!pastedText.isNullOrEmpty()) {
-                                viewModel.onAddressChange(pastedText)
-                            } else {
-                                coroutineScope.launch {
-                                    snackbarHostState.showSnackbar("Clipboard is empty")
-                                }
-                            }
-                        },
-                        onClearClick = viewModel::clearAddress,
-                        onCheckClick = {
-                            focusManager.clearFocus()
-                            viewModel.checkToken()
-                        }
-                    )
 
                     Crossfade(
                         targetState = screenState.uiState,
@@ -161,7 +184,7 @@ fun CoincheckScreen(
                     ) { state ->
                         when (state) {
                             CoincheckUiState.Idle -> {
-                                EmptyStateCard()
+                                HowItWorks()
                             }
 
                             CoincheckUiState.Loading -> {
@@ -171,7 +194,8 @@ fun CoincheckScreen(
                             is CoincheckUiState.Error -> {
                                 ErrorCard(
                                     message = state.message,
-                                    isMissingApiKey = state.isMissingApiKey
+                                    isMissingApiKey = state.isMissingApiKey,
+                                    onRetry = { viewModel.checkToken() }
                                 )
                             }
 
@@ -180,7 +204,18 @@ fun CoincheckScreen(
                                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                                     ShareableReportCard(
                                         report = report,
-                                        graphicsLayer = cardGraphicsLayer
+                                        graphicsLayer = cardGraphicsLayer,
+                                        onCopyAddress = {
+                                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                            clipboard?.setPrimaryClip(
+                                                ClipData.newPlainText("Token address", report.metrics.address)
+                                            )
+                                            coroutineScope.launch {
+                                                snackbarHostState.showSnackbar(
+                                                    context.getString(R.string.address_copied)
+                                                )
+                                            }
+                                        }
                                     )
 
                                     ActionButtonsRow(
@@ -234,7 +269,7 @@ fun CoincheckScreen(
                         }
                     }
 
-                    DisclaimerBanner()
+                    if (showResults) DisclaimerBanner()
                 }
             }
         }

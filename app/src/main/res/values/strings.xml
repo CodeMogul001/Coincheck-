@@ -25,6 +25,7 @@
     <string name="loading_title">Analyzing token...</string>
     <string name="loading_subtitle">Checking token information and available market data.</string>
     <string name="error_title">We couldn\'t analyze this token.</string>
+    <string name="error_hint">The address may be invalid or data may be unavailable.</string>
     <string name="card_footer">Data by CoinGecko API • Long Tail Hackathon</string>
     <string name="disclaimer_text">Coincheck\'s safety scores and verdicts are generated using our own risk-assessment logic. They are not official CoinGecko ratings or financial advice. Data availability may vary. Always DYOR.</string>
     <string name="verdict_safe">SAFE</string>

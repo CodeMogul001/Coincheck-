@@ -1,5 +1,6 @@
 package com.example.domain
 
+import com.example.model.Indicator
 import com.example.model.ReasonSeverity
 import com.example.model.SafetyReason
 import com.example.model.SafetyReport
@@ -14,282 +15,163 @@ object SafetyAnalyzer {
         var score = 100
         val reasons = mutableListOf<SafetyReason>()
 
-        // 1. Honeypot check
+        fun unknown(indicator: Indicator, name: String) {
+            reasons += SafetyReason(
+                indicator, name, "Unknown",
+                "Data unavailable. This has not been confirmed safe.",
+                ReasonSeverity.NEUTRAL
+            )
+        }
+
         when (metrics.isHoneypot) {
             true -> {
                 score -= 50
-                reasons += SafetyReason(
-                    label = "Honeypot detected",
-                    detail = "Token exhibits honeypot behavior — selling may be blocked (-50 pts).",
-                    severity = ReasonSeverity.DANGER,
-                    pointsDelta = -50
-                )
+                reasons += SafetyReason(Indicator.HONEYPOT, "Honeypot Status", "Detected", "Selling this token may be blocked (-50 pts).", ReasonSeverity.DANGER, pointsDelta = -50)
             }
-            false -> {
-                reasons += SafetyReason(
-                    label = "Honeypot check passed",
-                    detail = "No honeypot transfer restrictions detected.",
-                    severity = ReasonSeverity.POSITIVE
-                )
-            }
-            null -> {
-                reasons += SafetyReason(
-                    label = "Honeypot status",
-                    detail = "Honeypot status unavailable for this token.",
-                    severity = ReasonSeverity.NEUTRAL
-                )
-            }
+            false -> reasons += SafetyReason(Indicator.HONEYPOT, "Honeypot Status", "Not Detected", "No selling restrictions were detected.", ReasonSeverity.POSITIVE)
+            null -> unknown(Indicator.HONEYPOT, "Honeypot Status")
         }
 
-        // 2. Mint authority check
         when (metrics.mintAuthorityActive) {
             true -> {
                 score -= 40
-                reasons += SafetyReason(
-                    label = "Mint authority active",
-                    detail = "Creator can mint unlimited new tokens at any time (-40 pts).",
-                    severity = ReasonSeverity.DANGER,
-                    pointsDelta = -40
-                )
+                reasons += SafetyReason(Indicator.MINT, "Mint Authority", "Active", "The token creator can mint more tokens at any time (-40 pts).", ReasonSeverity.DANGER, pointsDelta = -40)
             }
-            false -> {
-                reasons += SafetyReason(
-                    label = "Mint authority revoked",
-                    detail = "Supply is fixed; new tokens cannot be minted.",
-                    severity = ReasonSeverity.POSITIVE
-                )
-            }
-            null -> {
-                reasons += SafetyReason(
-                    label = "Mint authority",
-                    detail = "Mint authority status unavailable.",
-                    severity = ReasonSeverity.NEUTRAL
-                )
-            }
+            false -> reasons += SafetyReason(Indicator.MINT, "Mint Authority", "Revoked", "The token creator can no longer mint additional tokens.", ReasonSeverity.POSITIVE)
+            null -> unknown(Indicator.MINT, "Mint Authority")
         }
 
-        // 3. Freeze authority check
         when (metrics.freezeAuthorityActive) {
             true -> {
                 score -= 30
-                reasons += SafetyReason(
-                    label = "Freeze authority active",
-                    detail = "Authority wallet can freeze holder token accounts (-30 pts).",
-                    severity = ReasonSeverity.DANGER,
-                    pointsDelta = -30
-                )
+                reasons += SafetyReason(Indicator.FREEZE, "Freeze Authority", "Active", "A controlling wallet can freeze your tokens (-30 pts).", ReasonSeverity.DANGER, pointsDelta = -30)
             }
-            false -> {
-                reasons += SafetyReason(
-                    label = "Freeze authority revoked",
-                    detail = "Creator cannot freeze wallet transfers.",
-                    severity = ReasonSeverity.POSITIVE
-                )
-            }
-            null -> {
-                reasons += SafetyReason(
-                    label = "Freeze authority",
-                    detail = "Freeze authority status unavailable.",
-                    severity = ReasonSeverity.NEUTRAL
-                )
-            }
+            false -> reasons += SafetyReason(Indicator.FREEZE, "Freeze Authority", "Revoked", "The creator cannot freeze wallet transfers.", ReasonSeverity.POSITIVE)
+            null -> unknown(Indicator.FREEZE, "Freeze Authority")
         }
 
-        // 4. Liquidity check
         val liquidity = metrics.liquidityUsd
-        if (liquidity != null) {
-            val formattedLiq = formatUsd(liquidity)
+        if (liquidity == null) {
+            unknown(Indicator.LIQUIDITY, "Liquidity")
+        } else {
+            val value = formatUsd(liquidity)
             when {
                 liquidity < 10_000.0 -> {
                     score -= 20
-                    reasons += SafetyReason(
-                        label = "Very low liquidity ($formattedLiq)",
-                        detail = "Liquidity is under $10K — high slippage and exit risk (-20 pts).",
-                        severity = ReasonSeverity.DANGER,
-                        pointsDelta = -20
-                    )
+                    reasons += SafetyReason(Indicator.LIQUIDITY, "Liquidity", value, "Under \$10K. It may be hard to sell without a big price drop (-20 pts).", ReasonSeverity.DANGER, pointsDelta = -20)
                 }
                 liquidity < 50_000.0 -> {
                     score -= 8
-                    reasons += SafetyReason(
-                        label = "Moderate-low liquidity ($formattedLiq)",
-                        detail = "Liquidity is under $50K — expect noticeable price impact (-8 pts).",
-                        severity = ReasonSeverity.WARNING,
-                        pointsDelta = -8
-                    )
+                    reasons += SafetyReason(Indicator.LIQUIDITY, "Liquidity", value, "Under \$50K. Expect noticeable price movement when trading (-8 pts).", ReasonSeverity.WARNING, pointsDelta = -8)
                 }
-                else -> {
-                    reasons += SafetyReason(
-                        label = "Healthy liquidity ($formattedLiq)",
-                        detail = "Pool liquidity is above $50K across top Solana pools.",
-                        severity = ReasonSeverity.POSITIVE
-                    )
-                }
+                else -> reasons += SafetyReason(Indicator.LIQUIDITY, "Liquidity", value, "At least \$50K is available across top pools.", ReasonSeverity.POSITIVE)
             }
-        } else {
-            reasons += SafetyReason(
-                label = "Liquidity amount",
-                detail = "Pool liquidity data unavailable.",
-                severity = ReasonSeverity.NEUTRAL
-            )
         }
 
-        // 5. Top 10 holders concentration check
         val top10 = metrics.top10HoldersPct
-        if (top10 != null) {
-            val pctStr = String.format(Locale.US, "%.1f%%", top10)
-            val holderNote = metrics.holderCount?.let { " across ${formatCount(it)} holders" } ?: ""
+        if (top10 == null) {
+            unknown(Indicator.HOLDERS, "Holder Concentration")
+        } else {
+            val value = String.format(Locale.US, "%.1f%%", top10)
+            val holders = metrics.holderCount?.let { " Total holders: ${formatCount(it)}." } ?: ""
             when {
                 top10 > 50.0 -> {
                     score -= 25
-                    reasons += SafetyReason(
-                        label = "High holder concentration ($pctStr in top 10)",
-                        detail = "Top 10 wallets hold over 50% of supply$holderNote (-25 pts).",
-                        severity = ReasonSeverity.DANGER,
-                        pointsDelta = -25
-                    )
+                    reasons += SafetyReason(Indicator.HOLDERS, "Holder Concentration", value, "A large portion of the supply is held by the top 10 wallets (-25 pts).$holders", ReasonSeverity.DANGER, pointsDelta = -25)
                 }
                 top10 > 30.0 -> {
                     score -= 10
-                    reasons += SafetyReason(
-                        label = "Elevated holder concentration ($pctStr in top 10)",
-                        detail = "Top 10 wallets hold 30%–50% of supply$holderNote (-10 pts).",
-                        severity = ReasonSeverity.WARNING,
-                        pointsDelta = -10
-                    )
+                    reasons += SafetyReason(Indicator.HOLDERS, "Holder Concentration", value, "The top 10 wallets hold a sizeable share of the supply (-10 pts).$holders", ReasonSeverity.WARNING, pointsDelta = -10)
                 }
-                else -> {
-                    reasons += SafetyReason(
-                        label = "Well-distributed holders ($pctStr in top 10)",
-                        detail = "Top 10 wallets hold 30% or less of supply$holderNote.",
-                        severity = ReasonSeverity.POSITIVE
-                    )
-                }
+                else -> reasons += SafetyReason(Indicator.HOLDERS, "Holder Concentration", value, "The top 10 wallets hold 30% or less of the supply.$holders", ReasonSeverity.POSITIVE)
             }
-        } else if (metrics.holderCount != null) {
-            reasons += SafetyReason(
-                label = "Holders (${formatCount(metrics.holderCount)})",
-                detail = "Top 10 holder concentration percentage unavailable.",
-                severity = ReasonSeverity.NEUTRAL
-            )
         }
 
-        // 6. Developer holding check
         val devPct = metrics.devHoldingPct
-        if (devPct != null) {
-            val pctStr = String.format(Locale.US, "%.1f%%", devPct)
+        if (devPct == null) {
+            unknown(Indicator.DEVELOPER, "Developer Holdings")
+        } else {
+            val value = String.format(Locale.US, "%.1f%%", devPct)
             if (devPct > 15.0) {
                 score -= 15
-                reasons += SafetyReason(
-                    label = "High developer holding ($pctStr)",
-                    detail = "Developer wallet holds over 15% of token supply (-15 pts).",
-                    severity = ReasonSeverity.DANGER,
-                    pointsDelta = -15
-                )
+                reasons += SafetyReason(Indicator.DEVELOPER, "Developer Holdings", value, "The developer holds over 15% of the supply (-15 pts).", ReasonSeverity.DANGER, pointsDelta = -15)
             } else {
-                reasons += SafetyReason(
-                    label = "Developer holding ($pctStr)",
-                    detail = "Developer supply share is at or below 15%.",
-                    severity = ReasonSeverity.POSITIVE
-                )
+                reasons += SafetyReason(Indicator.DEVELOPER, "Developer Holdings", value, "The developer holds 15% or less of the supply.", ReasonSeverity.POSITIVE)
             }
         }
 
-        // 7. GT Score check
         val gtScore = metrics.gtScore
-        if (gtScore != null) {
-            val roundedGt = gtScore.roundToInt()
+        if (gtScore == null) {
+            unknown(Indicator.GT_SCORE, "GT Score")
+        } else {
+            val value = "${gtScore.roundToInt()} / 100"
             when {
                 gtScore < 40.0 -> {
                     score -= 30
-                    reasons += SafetyReason(
-                        label = "Low GT Score ($roundedGt / 100)",
-                        detail = "GeckoTerminal quality score is below 40 (-30 pts).",
-                        severity = ReasonSeverity.DANGER,
-                        pointsDelta = -30
-                    )
+                    reasons += SafetyReason(Indicator.GT_SCORE, "GT Score", value, "GeckoTerminal quality score is below 40 (-30 pts).", ReasonSeverity.DANGER, pointsDelta = -30)
                 }
                 gtScore < 70.0 -> {
                     score -= 15
-                    reasons += SafetyReason(
-                        label = "Moderate GT Score ($roundedGt / 100)",
-                        detail = "GeckoTerminal quality score is under 70 (-15 pts).",
-                        severity = ReasonSeverity.WARNING,
-                        pointsDelta = -15
-                    )
+                    reasons += SafetyReason(Indicator.GT_SCORE, "GT Score", value, "GeckoTerminal quality score is under 70 (-15 pts).", ReasonSeverity.WARNING, pointsDelta = -15)
                 }
-                else -> {
-                    reasons += SafetyReason(
-                        label = "Strong GT Score ($roundedGt / 100)",
-                        detail = "GeckoTerminal composite quality score is 70 or higher.",
-                        severity = ReasonSeverity.POSITIVE
-                    )
-                }
+                else -> reasons += SafetyReason(Indicator.GT_SCORE, "GT Score", value, "GeckoTerminal quality score is 70 or higher.", ReasonSeverity.POSITIVE)
             }
         }
 
-        // 8. Pool age check
         val poolAgeDays = metrics.poolAgeDays
-        if (poolAgeDays != null) {
-            val ageText = formatPoolAge(poolAgeDays)
+        if (poolAgeDays == null) {
+            unknown(Indicator.POOL_AGE, "Pool Age")
+        } else {
+            val value = formatPoolAge(poolAgeDays)
             when {
                 poolAgeDays < 2.0 -> {
                     score -= 15
-                    reasons += SafetyReason(
-                        label = "Brand-new pool ($ageText)",
-                        detail = "Primary liquidity pool is under 2 days old (-15 pts).",
-                        severity = ReasonSeverity.DANGER,
-                        pointsDelta = -15
-                    )
+                    reasons += SafetyReason(Indicator.POOL_AGE, "Pool Age", value, "The main trading pool is under 2 days old (-15 pts).", ReasonSeverity.DANGER, pointsDelta = -15)
                 }
                 poolAgeDays < 7.0 -> {
                     score -= 5
-                    reasons += SafetyReason(
-                        label = "Young pool ($ageText)",
-                        detail = "Primary liquidity pool is under 7 days old (-5 pts).",
-                        severity = ReasonSeverity.WARNING,
-                        pointsDelta = -5
-                    )
+                    reasons += SafetyReason(Indicator.POOL_AGE, "Pool Age", value, "The main trading pool is under 7 days old (-5 pts).", ReasonSeverity.WARNING, pointsDelta = -5)
                 }
-                else -> {
-                    reasons += SafetyReason(
-                        label = "Established pool ($ageText)",
-                        detail = "Primary liquidity pool has been active for over 7 days.",
-                        severity = ReasonSeverity.POSITIVE
-                    )
-                }
+                else -> reasons += SafetyReason(Indicator.POOL_AGE, "Pool Age", value, "The main trading pool is at least 7 days old.", ReasonSeverity.POSITIVE)
             }
         }
 
-        // 9. 24h sell pressure check
         val buys = metrics.buys24h
         val sells = metrics.sells24h
-        if (buys != null && sells != null) {
-            val totalTrades = buys + sells
-            val significantlyHigherSells =
-                (totalTrades >= 10 && sells > buys * 1.5) || (buys == 0 && sells >= 5)
-            if (significantlyHigherSells) {
+        if (buys == null || sells == null) {
+            unknown(Indicator.PRESSURE, "Buy/Sell Pressure (24h)")
+        } else {
+            val value = "$buys buys / $sells sells"
+            val heavySelling =
+                (buys + sells >= 10 && sells > buys * 1.5) || (buys == 0 && sells >= 5)
+            if (heavySelling) {
                 score -= 10
-                reasons += SafetyReason(
-                    label = "Heavy 24h sell pressure",
-                    detail = "$sells sells vs $buys buys in the last 24h (-10 pts).",
-                    severity = ReasonSeverity.WARNING,
-                    pointsDelta = -10
-                )
+                reasons += SafetyReason(Indicator.PRESSURE, "Buy/Sell Pressure (24h)", value, "Far more people are selling than buying (-10 pts).", ReasonSeverity.WARNING, pointsDelta = -10)
             } else {
                 reasons += SafetyReason(
-                    label = "Balanced 24h trading",
-                    detail = "$buys buys vs $sells sells in the last 24h.",
-                    severity = if (buys >= sells) ReasonSeverity.POSITIVE else ReasonSeverity.NEUTRAL
+                    Indicator.PRESSURE, "Buy/Sell Pressure (24h)", value,
+                    "No heavy selling pressure detected.",
+                    if (buys >= sells) ReasonSeverity.POSITIVE else ReasonSeverity.NEUTRAL
                 )
             }
         }
 
         val finalScore = score.coerceIn(0, 100)
+        // Missing key data must never produce a "Safe" verdict.
+        val missingKeyData = metrics.isHoneypot == null ||
+            metrics.mintAuthorityActive == null ||
+            metrics.freezeAuthorityActive == null ||
+            metrics.liquidityUsd == null
         val verdict = when {
             finalScore < 40 -> SafetyVerdict.AVOID
-            finalScore < 70 -> SafetyVerdict.CAUTION
+            finalScore < 70 || missingKeyData -> SafetyVerdict.CAUTION
             else -> SafetyVerdict.SAFE
+        }
+        val explanation = when {
+            verdict == SafetyVerdict.AVOID -> "Serious warning signs were found."
+            missingKeyData -> "Some key checks are unavailable, so this token cannot be rated Safe."
+            verdict == SafetyVerdict.CAUTION -> "Some warning signs were found. Read the details below."
+            else -> "No major warning signs were found in the available data. This is not a guarantee."
         }
 
         val summary = buildSummaryText(metrics, finalScore, verdict, reasons)
@@ -297,6 +179,7 @@ object SafetyAnalyzer {
             metrics = metrics,
             score = finalScore,
             verdict = verdict,
+            verdictExplanation = explanation,
             reasons = reasons,
             summaryText = summary
         )
@@ -316,7 +199,7 @@ object SafetyAnalyzer {
         sb.appendLine()
         sb.appendLine("Key Findings:")
         reasons.forEach { reason ->
-            sb.appendLine("• ${reason.label}: ${reason.detail}")
+            sb.appendLine("• ${reason.label}: ${reason.value}. ${reason.detail}")
         }
         sb.appendLine()
         sb.appendLine("Data by CoinGecko API • Long Tail Hackathon")
