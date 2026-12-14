@@ -20,6 +20,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Create a temporary debug key
         run: keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
+      - name: Add the CoinGecko key from repository secrets
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: |
+          {
+            echo "COINCHECK_API_BASE_URL=UNSET"
+            echo "COINGECKO_API_KEY=${COINGECKO_API_KEY:-UNSET}"
+          } > .env
       - name: Build test APK and run tests
         run: ./gradlew :app:assembleDebug :app:testDebugUnitTest --tests com.example.SafetyAnalyzerTest
       - uses: actions/upload-artifact@v4

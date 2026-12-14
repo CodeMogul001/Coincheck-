@@ -40,11 +40,12 @@ jobs:
       - name: Configure production backend URL (.env)
         env:
           COINCHECK_API_BASE_URL: ${{ secrets.COINCHECK_API_BASE_URL || vars.COINCHECK_API_BASE_URL }}
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
         run: |
           BASE_URL="${COINCHECK_API_BASE_URL:-UNSET}"
           {
             echo "COINCHECK_API_BASE_URL=${BASE_URL}"
-            echo "COINGECKO_API_KEY=UNSET"
+            echo "COINGECKO_API_KEY=${COINGECKO_API_KEY:-UNSET}"
           } > .env
 
       - name: Run unit tests
