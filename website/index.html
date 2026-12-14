@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coincheck — Know Before You Buy | Solana Token Safety Checker</title>
+  <meta
+    name="description"
+    content="Check any Solana token for potential risks before you buy. Get a plain-English safety score, verdict, mint & freeze authority status, and shareable PNG report cards."
+  />
+  <meta property="og:title" content="Coincheck — Solana Token Safety Checker" />
+  <meta
+    property="og:description"
+    content="Explore Solana tokens with greater confidence. Analyze token safety indicators, identify potential risks, and download Coincheck for Android."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#4BCC00" />
+  <link rel="icon" type="image/png" href="./assets/coincheck-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./config.js"></script>
+  <script defer src="./main.js"></script>
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="brand-mark" aria-label="Coincheck Home">
+        <span class="g-logo" aria-hidden="true">G</span>
+        <span class="brand-name">Coincheck</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#download" class="btn btn-primary btn-primary--compact">Download App</a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#how-it-works" class="nav-link">How It Works</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#download" class="btn btn-primary">Download App</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="solana-pill">
+            <span class="solana-dot" aria-hidden="true"></span>
+            Solana • CoinGecko Long Tail Hackathon
+          </span>
+
+          <h1 class="hero-title">Know Before You Buy.</h1>
+
+          <p class="hero-text">
+            Explore Solana tokens with greater confidence. Analyze token safety indicators, identify potential risks, and make more informed decisions before interacting with a token.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#download" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Coincheck
+            </a>
+            <a href="#features" class="btn btn-secondary">Explore Features</a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <span class="solana-dot" aria-hidden="true"></span>
+              Plain-English Verdicts
+            </span>
+            <span class="hero-meta-item">
+              <span class="solana-dot" aria-hidden="true"></span>
+              CoinGecko Onchain + Solana RPC
+            </span>
+            <span class="hero-meta-item">
+              <span class="solana-dot" aria-hidden="true"></span>
+              Android <span data-app-version>v1.0.0</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Faithful Live Mobile App Mockup -->
+        <div class="phone-stage">
+          <div class="phone-frame" aria-label="Coincheck Android mobile app preview">
+            <div class="phone-screen">
+              <div class="phone-statusbar">
+                <span>10:21</span>
+                <span>5G • 100%</span>
+              </div>
+
+              <div class="app-header">
+                <span class="brand-mark">
+                  <span class="g-logo" aria-hidden="true">G</span>
+                  <span class="brand-name">Coincheck</span>
+                </span>
+                <span class="solana-pill">
+                  <span class="solana-dot" aria-hidden="true"></span>
+                  Solana
+                </span>
+              </div>
+
+              <div class="app-body">
+                <div>
+                  <p class="app-hero-title">Know what you're buying.</p>
+                  <p class="app-hero-sub">Check any Solana token for potential risks before you invest.</p>
+                </div>
+
+                <div class="app-input">
+                  <span>JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN</span>
+                </div>
+
+                <div class="app-check-btn">Check Token</div>
+
+                <div class="app-report-card">
+                  <div class="app-report-inner">
+                    <div class="app-token-row">
+                      <div class="app-token-id">
+                        <div class="app-token-avatar">JU</div>
+                        <div style="min-width: 0;">
+                          <div class="app-token-name">Jupiter</div>
+                          <div class="app-token-sub">
+                            <span class="app-symbol-tag">JUP</span>
+                            <span class="app-addr-short">JUPyi…sDvCN</span>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="verdict-badge verdict-badge--safe">Safe</span>
+                    </div>
+
+                    <div class="app-score-box">
+                      <div class="app-score-top">
+                        <span class="app-score-label">Safety Score</span>
+                        <span>
+                          <span class="app-score-num">90</span>
+                          <span class="app-score-max">/ 100</span>
+                        </span>
+                      </div>
+                      <div class="app-progress-track">
+                        <div class="app-progress-fill app-progress-fill--safe" style="width: 90%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="app-breakdown-title">Safety Breakdown</div>
+
+                    <div class="app-reasons">
+                      <div class="app-reason-item">
+                        <span class="reason-dot reason-dot--safe">✓</span>
+                        <div>
+                          <div class="app-reason-title">Honeypot check passed</div>
+                          <div class="app-reason-desc">No honeypot transfer restrictions detected.</div>
+                        </div>
+                      </div>
+                      <div class="app-reason-item">
+                        <span class="reason-dot reason-dot--safe">✓</span>
+                        <div>
+                          <div class="app-reason-title">Mint &amp; freeze revoked</div>
+                          <div class="app-reason-desc">Supply fixed and transfers cannot be frozen.</div>
+                        </div>
+                      </div>
+                      <div class="app-reason-item">
+                        <span class="reason-dot reason-dot--safe">✓</span>
+                        <div>
+                          <div class="app-reason-title">Healthy liquidity ($18.4M)</div>
+                          <div class="app-reason-desc">Pool liquidity is above $50K across top pools.</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="app-card-footer">
+                    <span class="brand-mark">
+                      <span class="g-logo g-logo--sm" aria-hidden="true">G</span>
+                      <span style="font-weight: 600; color: #222222;">Coincheck</span>
+                    </span>
+                    <span>Data by CoinGecko API • Long Tail Hackathon</span>
+                  </div>
+                </div>
+
+                <div class="app-action-row">
+                  <div class="app-action-btn-outline">Copy Report</div>
+                  <div class="app-action-btn-green">Download Card</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section (Strictly Real Implemented Features) -->
+    <section id="features" class="section section--subtle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Built-In Checks</span>
+          <h2 class="section-title">Clear Risk Signals, Zero Jargon</h2>
+          <p class="section-subtitle">
+            Every indicator shown on the website and in the Android app reflects the exact rule-based safety checks running inside Coincheck.
+          </p>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="coincheck-card coincheck-card--white">
+            <span class="card-icon-circle" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <h3 class="card-title">Honeypot &amp; Authority Checks</h3>
+            <p class="card-body">
+              Inspects active Mint Authority, Freeze Authority, and honeypot / non-transferable traps using CoinGecko Onchain, GoPlus, and live Solana Mainnet RPC.
+            </p>
+          </article>
+
+          <article class="coincheck-card coincheck-card--white">
+            <span class="card-icon-circle" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M14.5 9.5a3 3 0 0 0-5 0c0 2 5 1.5 5 4a3 3 0 0 1-5 0"></path>
+                <line x1="12" y1="6.5" x2="12" y2="17.5"></line>
+              </svg>
+            </span>
+            <h3 class="card-title">Liquidity &amp; Pool Age</h3>
+            <p class="card-body">
+              Reads total USD liquidity across top Solana pools, checks when the primary pool was created, and flags heavy 24-hour sell pressure.
+            </p>
+          </article>
+
+          <article class="coincheck-card coincheck-card--white">
+            <span class="card-icon-circle" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </span>
+            <h3 class="card-title">Holders &amp; GT Score</h3>
+            <p class="card-body">
+              Evaluates Top-10 wallet concentration, developer supply percentage, holder count, and GeckoTerminal's composite GT Score.
+            </p>
+          </article>
+
+          <article class="coincheck-card coincheck-card--white">
+            <span class="card-icon-circle" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </span>
+            <h3 class="card-title">0–100 Score &amp; Verdict Badge</h3>
+            <p class="card-body">
+              Combines transparent point deductions into an instant 0–100 score and clear <strong>Safe</strong>, <strong>Caution</strong>, or <strong>Avoid</strong> badge.
+            </p>
+          </article>
+
+          <article class="coincheck-card coincheck-card--white">
+            <span class="card-icon-circle" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </span>
+            <h3 class="card-title">One-Tap Copy Report</h3>
+            <p class="card-body">
+              Copies a clean, plain-text summary of the token name, address, verdict, score, and findings directly to your clipboard.
+            </p>
+          </article>
+
+          <article class="coincheck-card coincheck-card--white">
+            <span class="card-icon-circle" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </span>
+            <h3 class="card-title">Downloadable PNG Card</h3>
+            <p class="card-body">
+              Exports the shareable Coincheck report card directly as a high-resolution PNG image into <code>Pictures/Coincheck</code> with zero storage permissions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">How It Works</span>
+          <h2 class="section-title">Three Steps to Check Any Solana Token</h2>
+          <p class="section-subtitle">
+            Designed for everyday consumer speed—paste an address, inspect the breakdown, and save or share the report.
+          </p>
+        </div>
+
+        <div class="cards-grid-3">
+          <div class="coincheck-card">
+            <span class="step-badge">1</span>
+            <h3 class="card-title">Find a Solana token.</h3>
+            <p class="card-body">
+              Copy any Solana SPL or Token-2022 mint address from your wallet, DEX, or explorer and paste it straight into Coincheck.
+            </p>
+          </div>
+
+          <div class="coincheck-card">
+            <span class="step-badge">2</span>
+            <h3 class="card-title">Analyze its safety indicators.</h3>
+            <p class="card-body">
+              Coincheck queries CoinGecko Onchain metadata, top pools, and live Solana Mint account state to evaluate risks in seconds.
+            </p>
+          </div>
+
+          <div class="coincheck-card">
+            <span class="step-badge">3</span>
+            <h3 class="card-title">Review the results and make an informed decision.</h3>
+            <p class="card-body">
+              Read the plain-English Safe, Caution, or Avoid verdict, inspect every score deduction, and copy or download the shareable card.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Application Preview (Multiple Realistic Phone Frames) -->
+    <section id="preview" class="section section--subtle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Application Preview</span>
+          <h2 class="section-title">Inside the Coincheck Mobile App</h2>
+          <p class="section-subtitle">
+            Faithful views of Coincheck's Android screens—from pasting an address to inspecting Safe and Avoid risk reports.
+          </p>
+        </div>
+
+        <div class="preview-grid">
+          <!-- Screen 1: Empty / Search State -->
+          <div class="preview-item">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="phone-statusbar">
+                  <span>10:21</span>
+                  <span>5G • 100%</span>
+                </div>
+                <div class="app-header">
+                  <span class="brand-mark">
+                    <span class="g-logo" aria-hidden="true">G</span>
+                    <span class="brand-name">Coincheck</span>
+                  </span>
+                  <span class="solana-pill">
+                    <span class="solana-dot" aria-hidden="true"></span>
+                    Solana
+                  </span>
+                </div>
+                <div class="app-body">
+                  <div>
+                    <p class="app-hero-title">Know what you're buying.</p>
+                    <p class="app-hero-sub">Check any Solana token for potential risks before you invest.</p>
+                  </div>
+                  <div class="app-input app-input--placeholder">
+                    <span>Paste Solana token address...</span>
+                  </div>
+                  <div class="app-check-btn">Check Token</div>
+                  <div class="app-empty-card">
+                    <div class="app-shield-badge" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                      </svg>
+                    </div>
+                    <div class="app-reason-title" style="font-size: 13px;">Instant Solana Token Check</div>
+                    <div class="app-reason-desc">
+                      Paste any SPL token mint address above to inspect mint authority, freeze authority, honeypot traps, liquidity, holder concentration, and 24h trading pressure.
+                    </div>
+                  </div>
+                  <div class="app-disclaimer-box">
+                    <span>Coincheck's safety scores and verdicts are generated using our own risk-assessment logic. Always DYOR.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-caption">
+              <h3>1. Paste &amp; Check</h3>
+              <p>One-tap clipboard paste and Base58 validation.</p>
+            </div>
+          </div>
+
+          <!-- Screen 2: Safe Verdict -->
+          <div class="preview-item">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="phone-statusbar">
+                  <span>10:22</span>
+                  <span>5G • 100%</span>
+                </div>
+                <div class="app-header">
+                  <span class="brand-mark">
+                    <span class="g-logo" aria-hidden="true">G</span>
+                    <span class="brand-name">Coincheck</span>
+                  </span>
+                  <span class="solana-pill">
+                    <span class="solana-dot" aria-hidden="true"></span>
+                    Solana
+                  </span>
+                </div>
+                <div class="app-body">
+                  <div class="app-report-card">
+                    <div class="app-report-inner">
+                      <div class="app-token-row">
+                        <div class="app-token-id">
+                          <div class="app-token-avatar">BO</div>
+                          <div>
+                            <div class="app-token-name">Bonk</div>
+                            <div class="app-token-sub">
+                              <span class="app-symbol-tag">BONK</span>
+                              <span class="app-addr-short">DezXA…pPB263</span>
+                            </div>
+                          </div>
+                        </div>
+                        <span class="verdict-badge verdict-badge--safe">Safe</span>
+                      </div>
+                      <div class="app-score-box">
+                        <div class="app-score-top">
+                          <span class="app-score-label">Safety Score</span>
+                          <span>
+                            <span class="app-score-num">90</span>
+                            <span class="app-score-max">/ 100</span>
+                          </span>
+                        </div>
+                        <div class="app-progress-track">
+                          <div class="app-progress-fill app-progress-fill--safe" style="width: 90%;"></div>
+                        </div>
+                      </div>
+                      <div class="app-breakdown-title">Safety Breakdown</div>
+                      <div class="app-reasons">
+                        <div class="app-reason-item">
+                          <span class="reason-dot reason-dot--safe">✓</span>
+                          <div>
+                            <div class="app-reason-title">Honeypot check passed</div>
+                            <div class="app-reason-desc">No honeypot transfer restrictions detected.</div>
+                          </div>
+                        </div>
+                        <div class="app-reason-item">
+                          <span class="reason-dot reason-dot--safe">✓</span>
+                          <div>
+                            <div class="app-reason-title">Mint &amp; freeze revoked</div>
+                            <div class="app-reason-desc">Supply is fixed; wallets cannot be frozen.</div>
+                          </div>
+                        </div>
+                        <div class="app-reason-item">
+                          <span class="reason-dot reason-dot--safe">✓</span>
+                          <div>
+                            <div class="app-reason-title">Established pool (24 months)</div>
+                            <div class="app-reason-desc">Active liquidity above $50K across top pools.</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="app-card-footer">
+                      <span class="brand-mark">
+                        <span class="g-logo g-logo--sm" aria-hidden="true">G</span>
+                        <span style="font-weight: 600; color: #222222;">Coincheck</span>
+                      </span>
+                      <span>Data by CoinGecko API</span>
+                    </div>
+                  </div>
+                  <div class="app-action-row">
+                    <div class="app-action-btn-outline">Copy Report</div>
+                    <div class="app-action-btn-green">Download Card</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-caption">
+              <h3>2. Safe Verdict &amp; Export</h3>
+              <p>Shareable card with Copy Report &amp; PNG download.</p>
+            </div>
+          </div>
+
+          <!-- Screen 3: Avoid Verdict -->
+          <div class="preview-item">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="phone-statusbar">
+                  <span>10:23</span>
+                  <span>5G • 100%</span>
+                </div>
+                <div class="app-header">
+                  <span class="brand-mark">
+                    <span class="g-logo" aria-hidden="true">G</span>
+                    <span class="brand-name">Coincheck</span>
+                  </span>
+                  <span class="solana-pill">
+                    <span class="solana-dot" aria-hidden="true"></span>
+                    Solana
+                  </span>
+                </div>
+                <div class="app-body">
+                  <div class="app-report-card">
+                    <div class="app-report-inner">
+                      <div class="app-token-row">
+                        <div class="app-token-id">
+                          <div class="app-token-avatar app-token-avatar--danger">EX</div>
+                          <div>
+                            <div class="app-token-name">Sample Risk Token</div>
+                            <div class="app-token-sub">
+                              <span class="app-symbol-tag">RISK</span>
+                              <span class="app-addr-short">7xKpQ…9mZ2v</span>
+                            </div>
+                          </div>
+                        </div>
+                        <span class="verdict-badge verdict-badge--avoid">Avoid</span>
+                      </div>
+                      <div class="app-score-box">
+                        <div class="app-score-top">
+                          <span class="app-score-label">Safety Score</span>
+                          <span>
+                            <span class="app-score-num">15</span>
+                            <span class="app-score-max">/ 100</span>
+                          </span>
+                        </div>
+                        <div class="app-progress-track">
+                          <div class="app-progress-fill app-progress-fill--avoid" style="width: 15%;"></div>
+                        </div>
+                      </div>
+                      <div class="app-breakdown-title">Safety Breakdown</div>
+                      <div class="app-reasons">
+                        <div class="app-reason-item">
+                          <span class="reason-dot reason-dot--danger">✕</span>
+                          <div>
+                            <div class="app-reason-title">Mint authority active</div>
+                            <div class="app-reason-desc">Creator can mint unlimited tokens (-40 pts).</div>
+                          </div>
+                        </div>
+                        <div class="app-reason-item">
+                          <span class="reason-dot reason-dot--danger">✕</span>
+                          <div>
+                            <div class="app-reason-title">Freeze authority active</div>
+                            <div class="app-reason-desc">Authority can freeze holder accounts (-30 pts).</div>
+                          </div>
+                        </div>
+                        <div class="app-reason-item">
+                          <span class="reason-dot reason-dot--warn">!</span>
+                          <div>
+                            <div class="app-reason-title">Brand-new pool (6 hours old)</div>
+                            <div class="app-reason-desc">Primary pool is under 2 days old (-15 pts).</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="app-card-footer">
+                      <span class="brand-mark">
+                        <span class="g-logo g-logo--sm" aria-hidden="true">G</span>
+                        <span style="font-weight: 600; color: #222222;">Coincheck</span>
+                      </span>
+                      <span>Data by CoinGecko API</span>
+                    </div>
+                  </div>
+                  <div class="app-action-row">
+                    <div class="app-action-btn-outline">Copy Report</div>
+                    <div class="app-action-btn-green">Download Card</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-caption">
+              <h3>3. Clear Red-Flag Warnings</h3>
+              <p>Explicit point deductions explain every risk factor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">About Coincheck</span>
+          <h2 class="section-title">Built for the CoinGecko Long Tail Hackathon</h2>
+          <p class="section-subtitle">
+            Consumer Apps Track — bringing CoinGecko Onchain intelligence and Solana blockchain verification into a calm, readable mobile experience.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="coincheck-card">
+            <h3 class="card-title">How Data Is Analyzed</h3>
+            <p class="card-body">
+              Coincheck combines CoinGecko Onchain token info and top DEX pool telemetry with live Solana Mainnet RPC Mint inspection and GoPlus token security flags to evaluate mint/freeze permissions, honeypot risk, liquidity depth, pool age, holder concentration, and 24-hour trading balance.
+            </p>
+          </div>
+
+          <div class="coincheck-card">
+            <h3 class="card-title">Security &amp; Privacy Architecture</h3>
+            <p class="card-body">
+              Production release builds connect through Coincheck's backend proxy so CoinGecko Pro credentials remain strictly on the server—never inside the Android APK—and PNG card exports use zero-permission Android MediaStore APIs.
+            </p>
+          </div>
+        </div>
+
+        <div class="disclaimer-banner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#707070" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>
+            Coincheck's safety scores and verdicts (Safe, Caution, Avoid) are generated using our own rule-based risk-assessment logic. They are not official CoinGecko ratings or financial advice. Data availability may vary. Always DYOR.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section section--subtle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Download</span>
+          <h2 class="section-title">Get Coincheck on Your Device.</h2>
+          <p class="section-subtitle">
+            Download Coincheck and explore Solana token safety directly from your mobile device.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <img
+                    src="./assets/coincheck-icon.png"
+                    alt="Coincheck Android app icon"
+                    width="48"
+                    height="48"
+                    style="border-radius: 12px; border: 1px solid var(--border-light);"
+                  />
+                  <div>
+                    <h3 class="card-title" style="font-size: 18px;">Download for Android</h3>
+                    <p class="card-body">Direct release-signed APK package (<code>Coincheck.apk</code>)</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="meta-pills">
+                <span class="meta-pill meta-pill--green">
+                  Version: <span data-app-version>v1.0.0</span>
+                </span>
+                <span class="meta-pill">
+                  File Size: <span data-apk-size>12 MB</span>
+                </span>
+                <span class="meta-pill">
+                  <span data-supported-android>Android 7.0+ (API 24)</span>
+                </span>
+              </div>
+
+              <div>
+                <h4 class="card-title" style="font-size: 14px; margin-bottom: 8px;">Installation Guidance</h4>
+                <ol class="install-steps">
+                  <li>Tap <strong>Download Coincheck APK</strong> below to fetch <strong>Coincheck.apk</strong> from GitHub Releases.</li>
+                  <li>Open the downloaded <strong>Coincheck.apk</strong> file on your Android phone.</li>
+                  <li>Allow installation from this source if Android prompts for permission.</li>
+                  <li>Complete installation, open <strong>Coincheck</strong>, and paste any Solana token address.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a
+                id="apkDownloadLink"
+                href="#"
+                class="btn btn-primary"
+                download="Coincheck.apk"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Coincheck APK (<span data-app-version>v1.0.0</span>)
+              </a>
+              <a id="allReleasesLink" href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                All GitHub Releases
+              </a>
+            </div>
+          </div>
+
+          <div class="download-card download-card--subtle">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <span class="card-icon-circle" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <h3 class="card-title" style="font-size: 18px;">Explore the Code</h3>
+              <p class="card-body">
+                Inspect the native Kotlin &amp; Jetpack Compose Android app, safety scoring rules, backend proxy, and automated GitHub Actions release workflow.
+              </p>
+              <div class="meta-pills">
+                <span class="meta-pill">Kotlin + Compose</span>
+                <span class="meta-pill">Material 3</span>
+                <span class="meta-pill">GitHub Releases CI</span>
+              </div>
+            </div>
+
+            <a
+              id="githubRepoLink"
+              href="#"
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#home" class="brand-mark">
+            <span class="g-logo" aria-hidden="true">G</span>
+            <span class="brand-name">Coincheck</span>
+          </a>
+          <p class="footer-desc">
+            Solana token safety checker delivering plain-English verdicts, risk breakdowns, and shareable report cards powered by CoinGecko Onchain API.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#download" class="footer-link">Download APK</a>
+          <a id="footerGithubLink" href="#" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#features" class="footer-link">Features</a>
+          <a href="#how-it-works" class="footer-link">How It Works</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Built for the CoinGecko Long Tail Hackathon • Consumer Apps Track</span>
+        <span>© 2026 Coincheck. Always DYOR.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

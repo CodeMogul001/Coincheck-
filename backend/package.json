@@ -1,0 +1,13 @@
+{
+  "name": "coincheck-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Production CoinGecko Onchain proxy backend for Coincheck Android app",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

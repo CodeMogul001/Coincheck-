@@ -1,0 +1,8 @@
+{
+  "name": "Coincheck",
+  "description": "Instant Solana token safety checker with plain-English verdicts, risk score, and shareable report cards powered by CoinGecko Onchain API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
