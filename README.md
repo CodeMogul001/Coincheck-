@@ -10,8 +10,8 @@ Get Coincheck directly on your Android device.
 
 Download the latest APK:
 
-- **[Download Coincheck APK](https://github.com/OWNER/REPO/releases/latest)** *(replace `OWNER/REPO` with your GitHub repository path after pushing)*
-- **[View All Releases & Previous Versions](https://github.com/OWNER/REPO/releases)**
+- **[Download Coincheck APK](https://github.com/CodeMogul001/Coincheck-/releases/latest)**
+- **[View All Releases & Previous Versions](https://github.com/CodeMogul001/Coincheck-/releases)**
 
 ### Installation instructions:
 
